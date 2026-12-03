@@ -14,6 +14,7 @@ header p{margin:0;opacity:.92}
 main{max-width:640px;margin:auto;padding:8px 18px 90px}
 h2{font-size:18px;margin:26px 0 10px}
 .card{background:#fff;border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 1px 6px #0001;display:flex;justify-content:space-between;gap:12px}
+a.card{text-decoration:none;color:inherit;cursor:pointer;transition:transform .12s}a.card:active{transform:scale(.98)}
 .card b{color:var(--c);white-space:nowrap}
 .info{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 1px 6px #0001}
 .info p{margin:4px 0}
@@ -27,6 +28,7 @@ footer{text-align:center;color:#999;font-size:13px;padding:0 0 30px}
 <main>
 <a class="btn" id="w1" target="_blank">Chat via WhatsApp</a>
 <h2>Layanan &amp; Harga</h2>
+<p style="margin:0 0 10px;color:#6b7280;font-size:13px">Ketuk layanan untuk kirim pesan otomatis ke WhatsApp</p>
 <div id="p"></div>
 <h2>Informasi</h2>
 <div class="info" id="i"></div>
@@ -44,12 +46,12 @@ const C={
   maps:"",
   warna:"#2563eb",
   produk:[
-    ["Website Profil Usaha (1 halaman)","Mulai Rp150.000"],
-    ["Katalog Produk + Tombol WhatsApp","Mulai Rp200.000"],
-    ["Undangan Digital (pernikahan/acara)","Mulai Rp75.000"],
-    ["Landing Page Promo / Jualan","Mulai Rp150.000"],
-    ["Edit & Revisi Website","Mulai Rp50.000"],
-    ["Pasang Domain Sendiri (.com/.id)","Rp50.000 + biaya domain"]
+    ["Website Profil Usaha (1 halaman)","Mulai Rp75.000"],
+    ["Katalog Produk + Tombol WhatsApp","Mulai Rp100.000"],
+    ["Undangan Digital (pernikahan/acara)","Mulai Rp35.000"],
+    ["Landing Page Promo / Jualan","Mulai Rp75.000"],
+    ["Edit & Revisi Website","Mulai Rp25.000"],
+    ["Pasang Domain Sendiri (.com/.id)","Rp25.000 + biaya domain"]
   ]
 };
 const $=(x)=>document.getElementById(x);
@@ -60,7 +62,9 @@ $('t').textContent=C.tagline;
 const wa='https://wa.me/'+C.wa+'?text='+encodeURIComponent(C.pesan);
 $('w1').href=wa;$('w2').href=wa;
 C.produk.forEach(([a,b])=>{
-  const d=document.createElement('div');d.className='card';
+  const d=document.createElement('a');d.className='card';d.target='_blank';
+  d.href='https://wa.me/'+C.wa+'?text='+encodeURIComponent(
+    'Halo kak, saya tertarik dengan layanan:\n*'+a+'* ('+b+')\n\nData saya:\nNama: \nNama usaha/acara: \nKebutuhan/catatan: \n\nBoleh dijelaskan prosesnya dan estimasi waktunya? Terima kasih 🙏');
   const s=document.createElement('span');s.textContent=a;
   const h=document.createElement('b');h.textContent=b;
   d.append(s,h);$('p').append(d);
